@@ -1,4 +1,5 @@
 using DietManagementSystem.Application.Business.Commands.Client;
+using DietManagementSystem.Application.Business.Commands.User;
 using DietManagementSystem.Application.Business.Dtos.Client;
 using DietManagementSystem.Application.Business.Dtos.User;
 using DietManagementSystem.Domain.Entities;

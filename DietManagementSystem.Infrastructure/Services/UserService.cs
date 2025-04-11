@@ -1,5 +1,6 @@
 using AutoMapper;
 using DietManagementSystem.Application.Business.Commands.Client;
+using DietManagementSystem.Application.Business.Commands.User;
 using DietManagementSystem.Application.Business.Common;
 using DietManagementSystem.Application.Business.Dtos.Client;
 using DietManagementSystem.Application.Business.Dtos.Dietitian;
@@ -7,6 +8,7 @@ using DietManagementSystem.Application.Business.Dtos.User;
 using DietManagementSystem.Application.Business.Services.Client;
 using DietManagementSystem.Domain.Entities;
 using DietManagementSystem.Persistence.Context;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace DietManagementSystem.Infrastructure.Services;
@@ -15,12 +17,14 @@ public class UserService : IUserService
 {
     private readonly ApplicationDbContext _context;
     private readonly IMapper _mapper;
+    private readonly UserManager<AppUser> _userManager;
 
-
-    public UserService(ApplicationDbContext context,IMapper mapper)
+    public UserService(ApplicationDbContext context,IMapper mapper,UserManager<AppUser> userManager)
     {
         _context = context;
         _mapper = mapper;
+        _userManager = userManager;
+
     }
 
     public async Task CreateUserAsync(string userId,string role,Dietitian? dietitian,Client? client)
@@ -51,16 +55,42 @@ public class UserService : IUserService
     }
     public async Task<string> UpdateUserAsync(UpdateUsersCommand command)
     {
-        var client = await _context.Clients.Include(x=> x.User).FirstOrDefaultAsync(x=> x.Id == command.Id);
-        if (client == null)
-            return "User not found";
-        client.User.FullName = command.FullName;
-        client.Age = command.Age;
+        using (var transaction = _context.Database.BeginTransaction())
+        {
+            try
+            {
+                var user = await _context.Users.Include(x => x.ClientProfile).Include(x => x.DietitianProfile).FirstOrDefaultAsync(x=> x.Id == command.UserId);
+                user.FullName = $"{command.FirstName} {command.LastName}";
+                user.Email = command.Email;
+                var currentRoles = await _userManager.GetRolesAsync(user);
+                await _userManager.RemoveFromRolesAsync(user, currentRoles);
+                await _userManager.AddToRoleAsync(user, command.Role);
+                await _userManager.UpdateAsync(user);
+                if (user.ClientProfile != null)
+                {
+                    user.ClientProfile.Age = command.Age.Value;
+                    user.ClientProfile.Height = command.Height.Value;
+                    user.ClientProfile.Weight = command.Weight.Value;
+                    user.ClientProfile.DietitianId = command.DietitanId.Value;
+                    _context.Clients.Update(user.ClientProfile);
+                }
+                if (user.DietitianProfile != null)
+                {
+                    user.DietitianProfile.Profession = command.Profession;
+                    user.DietitianProfile.Bio = command.Bio;
+                    _context.Dietitians.Update(user.DietitianProfile);
+                }
 
-        _context.Clients.Update(client);
-        await _context.SaveChangesAsync();
-
-        return "User updated successfully.";
+                await _context.SaveChangesAsync();
+                transaction.Commit();
+                return "User updated successfully.";
+            }
+            catch (Exception e)
+            {
+                transaction.Rollback();
+                throw new Exception(e.Message);
+            }
+        }
     }
 
     public async Task<UserBaseResponseDto> UpdateClientAsync(UpdateClientCommand command)

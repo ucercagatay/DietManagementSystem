@@ -1,5 +1,6 @@
 using DietManagementSystem.Application.Business.Commands.Auth;
 using DietManagementSystem.Application.Business.Commands.Client;
+using DietManagementSystem.Application.Business.Commands.User;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -73,7 +74,7 @@ public class UsersController : BaseController
         }
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("/get-user-by-id")]
     public async Task<IActionResult> GetUserById([FromQuery] GetUserByIdCommand command)
     {
         try
