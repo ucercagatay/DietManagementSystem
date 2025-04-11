@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+#
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DietManagementSystem.Domain", "DietManagementSystem.Domain\DietManagementSystem.Domain.csproj", "{A2A15D9C-F56A-4BC8-82CF-BE016D6E4626}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DietManagementSystem.Application", "DietManagementSystem.Application\DietManagementSystem.Application.csproj", "{13845734-AE06-4ABA-AFFF-8D8051766C5E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DietManagementSystem.Infrastructure", "DietManagementSystem.Infrastructure\DietManagementSystem.Infrastructure.csproj", "{C5630C4E-42EA-4608-865B-2D7B8A0D3231}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DietManagementSystem.Persistence", "DietManagementSystem.Persistence\DietManagementSystem.Persistence.csproj", "{5E263FA1-F511-488C-B4FD-403B8E74C3C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DietManagementSystem.API", "DietManagementSystem.API\DietManagementSystem.API.csproj", "{8A502A37-4732-46FA-A281-462B3029535A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A2A15D9C-F56A-4BC8-82CF-BE016D6E4626}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A2A15D9C-F56A-4BC8-82CF-BE016D6E4626}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A2A15D9C-F56A-4BC8-82CF-BE016D6E4626}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A2A15D9C-F56A-4BC8-82CF-BE016D6E4626}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13845734-AE06-4ABA-AFFF-8D8051766C5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13845734-AE06-4ABA-AFFF-8D8051766C5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13845734-AE06-4ABA-AFFF-8D8051766C5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13845734-AE06-4ABA-AFFF-8D8051766C5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5630C4E-42EA-4608-865B-2D7B8A0D3231}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5630C4E-42EA-4608-865B-2D7B8A0D3231}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5630C4E-42EA-4608-865B-2D7B8A0D3231}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5630C4E-42EA-4608-865B-2D7B8A0D3231}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E263FA1-F511-488C-B4FD-403B8E74C3C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E263FA1-F511-488C-B4FD-403B8E74C3C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E263FA1-F511-488C-B4FD-403B8E74C3C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E263FA1-F511-488C-B4FD-403B8E74C3C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A502A37-4732-46FA-A281-462B3029535A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A502A37-4732-46FA-A281-462B3029535A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A502A37-4732-46FA-A281-462B3029535A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A502A37-4732-46FA-A281-462B3029535A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
